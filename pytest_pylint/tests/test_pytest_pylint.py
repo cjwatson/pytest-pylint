@@ -38,7 +38,7 @@ def test_nodeid_no_dupepath(testdir):
     testdir.makepyfile(app="import sys")
     result = testdir.runpytest("--pylint", "--verbose")
     assert re.search(
-        r"^FAILED\s+app\.py::PYLINT$", result.stdout.str(), flags=re.MULTILINE
+        r"^FAILED\s+app\.py::PYLINT( |$)", result.stdout.str(), flags=re.MULTILINE
     )
 
 
